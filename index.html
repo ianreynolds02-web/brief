@@ -3,191 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brief de sitio web</title>
+<title>Brief de sitio web — Vectoria</title>
 <meta name="description" content="Cuestionario previo al presupuesto: 15 minutos para entender tu negocio y armarte una propuesta precisa.">
-<meta name="theme-color" content="#1F6F6B">
+<meta name="theme-color" content="#04050a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_BO">
-<meta property="og:site_name" content="Brief de sitio web">
-<meta property="og:title" content="Brief de sitio web">
+<meta property="og:site_name" content="Vectoria">
+<meta property="og:title" content="Brief de sitio web — Vectoria">
 <meta property="og:description" content="Cuestionario previo al presupuesto: 15 minutos para entender tu negocio y armarte una propuesta precisa.">
 <meta property="og:url" content="https://ianreynolds02-web.github.io/brief/">
 <meta property="og:image" content="https://ianreynolds02-web.github.io/brief/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 
 <style>
+/* Identidad Vectoria: fondo casi negro, teal de la V, azul de la S.
+   Es un mundo visual comprometido con el oscuro, igual que vectoria.space,
+   asi que la pagina define un solo tema y pinta todos sus colores. */
 :root{
-  --ground:#F2F5F4; --surface:#FFFFFF; --surface-2:#E9EEEC;
-  --line:#D3DDDA; --line-soft:#E3EAE8;
-  --ink:#141D1B; --muted:#5A6B67;
-  --accent:#1F6F6B; --accent-soft:#DDEDEA; --on-accent:#FFFFFF;
-  --amber:#9C6707; --amber-soft:#F5EAD2;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ground:#0E1514; --surface:#141D1B; --surface-2:#1B2624;
-    --line:#2B3936; --line-soft:#222E2C;
-    --ink:#E7EEEC; --muted:#94A6A2;
-    --accent:#5FBDB0; --accent-soft:#16302D; --on-accent:#0E1514;
-    --amber:#DFB159; --amber-soft:#2A2317;
-  }
-}
-:root[data-theme="dark"]{
-  --ground:#0E1514; --surface:#141D1B; --surface-2:#1B2624;
-  --line:#2B3936; --line-soft:#222E2C;
-  --ink:#E7EEEC; --muted:#94A6A2;
-  --accent:#5FBDB0; --accent-soft:#16302D; --on-accent:#0E1514;
-  --amber:#DFB159; --amber-soft:#2A2317;
+  --ground:#04050a;
+  --surface:#0A0D15;
+  --surface-2:#12151C;
+  --line:#1E2531;
+  --line-soft:#141922;
+  --ink:#EEF3F4;
+  --ink-2:#C3CDD2;
+  --muted:#7E8B95;
+  --teal:#3FE0CF;
+  --teal-hover:#2FD6C4;
+  --teal-glow:rgba(63,224,207,.13);
+  --on-teal:#062024;
+  --blue:#5AA9EC;
+  --blue-soft:rgba(90,169,236,.10);
 }
 
 *{box-sizing:border-box}
 body{
   margin:0; background:var(--ground); color:var(--ink);
-  font-family:"Public Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  font-family:"Space Grotesk","Segoe UI",Helvetica,Arial,sans-serif;
   font-size:16px; line-height:1.55;
   -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:1120px; margin:0 auto; padding:40px 24px 96px}
+.wrap{max-width:1120px; margin:0 auto; padding:44px 24px 96px; position:relative}
+.wrap::before{
+  content:""; position:absolute; inset:-120px -10% auto -10%; height:520px; z-index:-1;
+  background:radial-gradient(60% 70% at 22% 0%, var(--teal-glow), transparent 70%);
+  pointer-events:none;
+}
 
-.head{border-bottom:1px solid var(--line); padding-bottom:28px; margin-bottom:36px}
+/* ---------- marca ---------- */
+.marca{display:flex; align-items:center; gap:12px; margin-bottom:34px}
+.marca svg{width:54px; height:auto; display:block}
+.marca .nombre{
+  font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12px; font-weight:500;
+  letter-spacing:.28em; text-transform:uppercase; color:var(--ink-2);
+}
+.marca .rubro{
+  font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11px;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--muted); display:block; margin-top:3px;
+}
+
+/* ---------- encabezado ---------- */
+.head{border-bottom:1px solid var(--line); padding-bottom:30px; margin-bottom:38px}
 .eyebrow{
-  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12px;
-  letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 14px;
+  font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11px; font-weight:500;
+  letter-spacing:.24em; text-transform:uppercase; color:var(--teal); margin:0 0 16px;
 }
 h1{
-  font-family:"Fraunces",Georgia,serif; font-weight:600;
-  font-size:clamp(30px,5vw,46px); line-height:1.08; letter-spacing:-.015em;
-  margin:0 0 14px; text-wrap:balance;
+  font-weight:700; font-size:clamp(31px,5.2vw,50px); line-height:1.03;
+  letter-spacing:-.035em; margin:0 0 16px; text-wrap:balance;
 }
-.lede{max-width:62ch; color:var(--muted); margin:0; font-size:17px}
+.lede{max-width:62ch; color:var(--ink-2); margin:0; font-size:17px}
 
-.modo{margin:26px 0 0; display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.modo{margin:28px 0 0; display:flex; flex-wrap:wrap; gap:10px; align-items:center}
 .modo-label{
-  font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em;
+  font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.2em;
   text-transform:uppercase; color:var(--muted); margin-right:4px;
 }
 .pill{
   font:inherit; font-size:14px; font-weight:500; cursor:pointer;
   background:var(--surface); color:var(--ink);
-  border:1px solid var(--line); border-radius:999px; padding:8px 16px;
-  transition:background .15s ease,border-color .15s ease,color .15s ease;
+  border:1px solid var(--line); border-radius:999px; padding:9px 18px;
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
 }
-.pill:hover{border-color:var(--accent)}
-.pill[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+.pill:hover{border-color:var(--teal); color:#fff}
+.pill[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:var(--on-teal); font-weight:600}
 
-.cols{display:grid; grid-template-columns:216px 1fr; gap:56px; align-items:start}
-@media (max-width:900px){ .cols{grid-template-columns:1fr; gap:28px} }
+/* ---------- layout ---------- */
+.cols{display:grid; grid-template-columns:222px 1fr; gap:58px; align-items:start}
+@media (max-width:900px){ .cols{grid-template-columns:1fr; gap:30px} }
 
 .rail{position:sticky; top:24px}
 @media (max-width:900px){ .rail{position:static} }
-.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px}
 .rail a{
-  display:flex; gap:10px; align-items:baseline;
+  display:flex; gap:11px; align-items:baseline;
   text-decoration:none; color:var(--muted); font-size:14px;
-  padding:6px 8px; border-radius:5px;
+  padding:6px 9px; border-radius:6px; transition:color .15s ease,background .15s ease;
 }
 .rail a:hover{color:var(--ink); background:var(--surface-2)}
-.rail a .n{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--accent)}
-.rail .done a{color:var(--ink)}
+.rail a .n{font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--teal); opacity:.8}
+.rail .done a{color:var(--ink-2)}
+.rail .done a .n{opacity:1}
 .rail .done a .n::after{content:" \2713"}
 .progreso{
-  margin-top:18px; padding-top:16px; border-top:1px solid var(--line);
-  font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted);
-  font-variant-numeric:tabular-nums;
+  margin-top:20px; padding-top:16px; border-top:1px solid var(--line);
+  font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.06em;
+  color:var(--muted); font-variant-numeric:tabular-nums;
 }
-.barra{height:4px; background:var(--surface-2); border-radius:99px; margin-top:8px; overflow:hidden}
-.barra i{display:block; height:100%; width:0%; background:var(--accent); transition:width .25s ease}
+.barra{height:3px; background:var(--surface-2); border-radius:99px; margin-top:9px; overflow:hidden}
+.barra i{
+  display:block; height:100%; width:0%; border-radius:99px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+  transition:width .3s ease;
+}
 
-section{padding:0 0 40px; margin:0 0 40px; border-bottom:1px solid var(--line-soft)}
+/* ---------- secciones ---------- */
+section{padding:0 0 42px; margin:0 0 42px; border-bottom:1px solid var(--line-soft)}
 section:last-of-type{border-bottom:none; margin-bottom:0}
-.sec-head{display:flex; gap:14px; align-items:baseline; margin-bottom:6px}
-.sec-n{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--accent)}
-h2{
-  font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:25px;
-  letter-spacing:-.01em; margin:0; text-wrap:balance;
-}
-.sec-hint{color:var(--muted); font-size:15px; margin:0 0 24px 27px; max-width:58ch}
-.q{margin:0 0 22px 27px; max-width:64ch}
+.sec-head{display:flex; gap:14px; align-items:baseline; margin-bottom:7px}
+.sec-n{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--teal)}
+h2{font-weight:600; font-size:26px; letter-spacing:-.025em; margin:0; text-wrap:balance}
+.sec-hint{color:var(--muted); font-size:15px; margin:0 0 26px 26px; max-width:58ch}
+.q{margin:0 0 24px 26px; max-width:64ch}
 .nota{
-  margin:0 0 24px 27px; max-width:60ch; background:var(--amber-soft);
-  border:1px solid var(--line); border-left:3px solid var(--amber);
-  border-radius:0 6px 6px 0; padding:12px 16px; font-size:14.5px;
+  margin:0 0 26px 26px; max-width:60ch; background:var(--blue-soft);
+  border:1px solid var(--line); border-left:2px solid var(--blue);
+  border-radius:0 8px 8px 0; padding:13px 17px; font-size:14.5px; color:var(--ink-2);
 }
-.checklist{margin:0 0 0 27px; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; max-width:62ch}
-.acciones{display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 0 27px}
-#salida{display:none; margin:20px 0 0 27px; max-width:64ch}
+.checklist{margin:0 0 0 26px; padding:0; list-style:none; display:flex; flex-direction:column; gap:11px; max-width:62ch}
+.acciones{display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 0 26px}
+#salida{display:none; margin:20px 0 0 26px; max-width:64ch}
 @media (max-width:600px){
   .sec-hint,.q,.nota,.checklist,.acciones,#salida{margin-left:0}
 }
 
-.q label{display:block; font-weight:500; margin-bottom:4px}
-.q .ayuda{display:block; color:var(--muted); font-size:14px; margin-bottom:8px}
+.q label{display:block; font-weight:500; margin-bottom:5px}
+.q .ayuda{display:block; color:var(--muted); font-size:14px; margin-bottom:9px}
 .req{
-  color:var(--amber); font-family:"IBM Plex Mono",monospace; font-size:11px;
-  letter-spacing:.08em; margin-left:6px; text-transform:uppercase;
+  color:var(--blue); font-family:"JetBrains Mono",monospace; font-size:10px;
+  letter-spacing:.14em; margin-left:8px; text-transform:uppercase;
 }
 
 input[type="text"],textarea{
   width:100%; font:inherit; font-size:15px; color:var(--ink);
-  background:var(--surface); border:1px solid var(--line); border-radius:6px;
-  padding:10px 12px; resize:vertical;
+  background:var(--surface); border:1px solid var(--line); border-radius:8px;
+  padding:11px 13px; resize:vertical; transition:border-color .15s ease,background .15s ease;
 }
-textarea{min-height:74px; line-height:1.5}
-input[type="text"]:focus-visible,textarea:focus-visible,.pill:focus-visible,button:focus-visible,a:focus-visible,.opt:focus-within{
-  outline:2px solid var(--accent); outline-offset:2px;
+input[type="text"]:hover,textarea:hover{border-color:#2A3342}
+input[type="text"]:focus,textarea:focus{border-color:var(--teal); background:#0D1119; outline:none}
+textarea{min-height:76px; line-height:1.5}
+input[type="text"]:focus-visible,textarea:focus-visible,.pill:focus-visible,button:focus-visible,a:focus-visible{
+  outline:2px solid var(--teal); outline-offset:2px;
 }
-input::placeholder,textarea::placeholder{color:var(--muted); opacity:.7}
+.opt:focus-within{outline:2px solid var(--teal); outline-offset:2px}
+input::placeholder,textarea::placeholder{color:#5C6874}
 
 .opciones{display:flex; flex-wrap:wrap; gap:8px}
 .opt{
-  display:inline-flex; align-items:center; gap:7px; cursor:pointer;
-  border:1px solid var(--line); background:var(--surface); border-radius:6px;
-  padding:7px 12px; font-size:14px;
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+  border:1px solid var(--line); background:var(--surface); border-radius:8px;
+  padding:8px 13px; font-size:14px; color:var(--ink-2);
+  transition:border-color .15s ease,background .15s ease,color .15s ease;
 }
-.opt:hover{border-color:var(--accent)}
-.opt input{accent-color:var(--accent); margin:0}
-.opt.marcada{background:var(--accent-soft); border-color:var(--accent)}
+.opt:hover{border-color:#2A3342; color:var(--ink)}
+.opt input{accent-color:var(--teal); margin:0}
+.opt.marcada{background:rgba(63,224,207,.09); border-color:var(--teal); color:var(--ink)}
 
-.nota strong{font-weight:600}
-.checklist li{display:flex; gap:10px; align-items:flex-start; font-size:15px}
+.checklist li{display:flex; gap:11px; align-items:flex-start; font-size:15px; color:var(--ink-2)}
 .checklist .dot{
-  flex:0 0 auto; width:18px; height:18px; border-radius:4px; margin-top:3px;
-  border:1px solid var(--line); background:var(--surface-2);
+  flex:0 0 auto; width:17px; height:17px; border-radius:5px; margin-top:4px;
+  border:1px solid var(--line); background:var(--surface);
 }
 
 button.accion{
-  font:inherit; font-size:14px; font-weight:500; cursor:pointer;
-  border-radius:6px; padding:10px 18px; border:1px solid var(--accent);
-  background:var(--accent); color:var(--on-accent);
+  font:inherit; font-size:14px; font-weight:600; cursor:pointer;
+  border-radius:8px; padding:11px 20px; border:1px solid var(--teal);
+  background:var(--teal); color:var(--on-teal);
+  transition:background .18s ease,border-color .18s ease;
 }
-button.accion.ghost{background:transparent; color:var(--accent); border-color:var(--line)}
-button.accion.ghost:hover{border-color:var(--accent)}
-#salida textarea{min-height:260px; font-family:"IBM Plex Mono",monospace; font-size:13px}
-.aviso-copia{font-size:13px; color:var(--muted); margin:8px 0 0; min-height:18px}
+button.accion:hover{background:var(--teal-hover); border-color:var(--teal-hover)}
+button.accion.ghost{background:transparent; color:var(--teal); border-color:var(--line); font-weight:500}
+button.accion.ghost:hover{border-color:var(--teal); background:rgba(63,224,207,.06)}
+#salida textarea{min-height:260px; font-family:"JetBrains Mono",monospace; font-size:13px; line-height:1.6}
+.aviso-copia{font-size:13px; color:var(--muted); margin:9px 0 0; min-height:18px}
 
 footer{
-  margin-top:56px; padding-top:22px; border-top:1px solid var(--line);
-  color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;
+  margin-top:60px; padding-top:24px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:10px;
+  justify-content:space-between; font-family:"JetBrains Mono",monospace; letter-spacing:.04em;
 }
-@media print{
-  .rail,.acciones,.modo,#salida{display:none}
-  .cols{grid-template-columns:1fr}
-}
+footer a{color:var(--teal); text-decoration:none}
+footer a:hover{text-decoration:underline}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
 </style>
 
 <div class="wrap">
+  <div class="marca">
+    <svg viewBox="140 90 400 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vectoria">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="180,129 215,230 250,331 285,230 320,129" stroke="#3fe0cf" stroke-width="5" opacity="0.18"/>
+        <polyline points="486,142 438,118 378,150 402,198 430,230 458,262 482,310 422,342 374,318" stroke="#5aa9ec" stroke-width="5" opacity="0.18"/>
+      </g>
+      <circle cx="180" cy="129" r="11" fill="#3fe0cf" opacity="0.16"/>
+      <circle cx="320" cy="129" r="11" fill="#3fe0cf" opacity="0.16"/>
+      <circle cx="250" cy="331" r="13" fill="#3fe0cf" opacity="0.30"/>
+      <circle cx="486" cy="142" r="11" fill="#5aa9ec" opacity="0.16"/>
+      <circle cx="374" cy="318" r="11" fill="#5aa9ec" opacity="0.16"/>
+      <circle cx="430" cy="230" r="13" fill="#5aa9ec" opacity="0.30"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+        <polyline points="180,129 215,230 250,331 285,230 320,129" stroke="#3fe0cf"/>
+        <polyline points="486,142 438,118 378,150 402,198 430,230 458,262 482,310 422,342 374,318" stroke="#5aa9ec"/>
+      </g>
+      <circle cx="180" cy="129" r="4" fill="#eaf6fa"/>
+      <circle cx="215" cy="230" r="2.8" fill="#cdeee9"/>
+      <circle cx="250" cy="331" r="4.5" fill="#eafffb"/>
+      <circle cx="285" cy="230" r="2.8" fill="#cdeee9"/>
+      <circle cx="320" cy="129" r="4" fill="#eaf6fa"/>
+      <circle cx="486" cy="142" r="4" fill="#eaf6fa"/>
+      <circle cx="438" cy="118" r="3" fill="#d6ecfb"/>
+      <circle cx="378" cy="150" r="2.8" fill="#d6ecfb"/>
+      <circle cx="402" cy="198" r="2.6" fill="#d6ecfb"/>
+      <circle cx="430" cy="230" r="4.5" fill="#eafbff"/>
+      <circle cx="458" cy="262" r="2.6" fill="#d6ecfb"/>
+      <circle cx="482" cy="310" r="3" fill="#d6ecfb"/>
+      <circle cx="422" cy="342" r="2.8" fill="#d6ecfb"/>
+      <circle cx="374" cy="318" r="4" fill="#eaf6fa"/>
+    </svg>
+    <div>
+      <span class="nombre">Vectoria</span>
+      <span class="rubro">Estudio de software e IA · Santa Cruz</span>
+    </div>
+  </div>
+
   <header class="head">
     <p class="eyebrow">Brief de proyecto</p>
-    <h1>Antes de cotizar tu sitio, necesito entender tu negocio</h1>
+    <h1>Antes de cotizar tu sitio, necesitamos entender tu negocio</h1>
     <p class="lede">Contestá lo que sepas y dejá en blanco lo que no. No hay respuestas técnicas correctas: mientras más concreto seas, más preciso sale el presupuesto y menos vueltas damos después. Toma entre 15 y 20 minutos.</p>
     <div class="modo">
       <span class="modo-label">Mi caso es</span>
@@ -209,8 +267,8 @@ footer{
   </div>
 
   <footer>
-    <span>Tus respuestas se guardan solas en este navegador.</span>
-    <span>Santa Cruz, Bolivia</span>
+    <span>Tus respuestas se guardan solas en este navegador</span>
+    <span>vectoria.space</span>
   </footer>
 </div>
 
@@ -224,7 +282,7 @@ const SECCIONES = [
       {id:"anios", t:"¿Desde cuándo operan y dónde?", ayuda:"Año de inicio, ciudad, si tienen local físico o son solo online.", tipo:"texto"},
       {id:"cliente", t:"¿Quién es tu cliente ideal?", ayuda:"Ej: empresas constructoras, mamás de 30 a 45, agricultores del norte integrado.", tipo:"largo", req:true},
       {id:"diferencia", t:"¿Por qué te compran a vos y no al de al lado?", ayuda:"Precio, calidad, entrega, garantía, atención, exclusividad. Sé honesto.", tipo:"largo", req:true},
-      {id:"competencia", t:"Nombrá 2 o 3 competidores y sus webs", ayuda:"Aunque sea solo su Instagram. Me sirve para no parecerme a ellos.", tipo:"largo"}
+      {id:"competencia", t:"Nombrá 2 o 3 competidores y sus webs", ayuda:"Aunque sea solo su Instagram. Nos sirve para no parecernos a ellos.", tipo:"largo"}
     ]
   },
   {
@@ -240,11 +298,11 @@ const SECCIONES = [
   },
   {
     id:"actual", titulo:"Tu web actual", solo:"update",
-    hint:"Necesito ver qué hay hoy y qué se puede rescatar. Ojo con los accesos: sin ellos no se puede tocar nada.",
+    hint:"Necesitamos ver qué hay hoy y qué se puede rescatar. Ojo con los accesos: sin ellos no se puede tocar nada.",
     preguntas:[
       {id:"url", t:"¿Cuál es la dirección de tu web?", tipo:"texto", req:true},
-      {id:"quien", t:"¿Quién la hizo y en qué está hecha?", ayuda:"WordPress, Wix, Shopify, un programador conocido. Si no sabés, poné «no sé» y yo lo reviso.", tipo:"texto"},
-      {id:"accesos", t:"¿Tenés los accesos? (dominio, hosting, panel de la web)", ayuda:"No escribas contraseñas acá: solo decime si los tenés o no.", tipo:"opcion", req:true,
+      {id:"quien", t:"¿Quién la hizo y en qué está hecha?", ayuda:"WordPress, Wix, Shopify, un programador conocido. Si no sabés, poné «no sé» y lo revisamos nosotros.", tipo:"texto"},
+      {id:"accesos", t:"¿Tenés los accesos? (dominio, hosting, panel de la web)", ayuda:"No escribas contraseñas acá: solo decinos si los tenés o no.", tipo:"opcion", req:true,
        opciones:["Tengo todos los accesos","Tengo algunos","No tengo ninguno","No sé qué son"]},
       {id:"molesta", t:"¿Qué es lo que más te molesta de la web actual?", ayuda:"Se ve vieja, no sale en Google, no puedo editarla, es lenta, se ve mal en el celular, no llegan consultas.", tipo:"largo", req:true},
       {id:"rescatar", t:"¿Qué SÍ funciona y hay que mantener?", ayuda:"Textos, fotos, alguna sección, el posicionamiento en Google, el correo corporativo.", tipo:"largo"},
@@ -267,7 +325,7 @@ const SECCIONES = [
   },
   {
     id:"contenido", titulo:"Material que tenés a mano",
-    hint:"Esto es lo que más atrasa un proyecto. Ser realista acá me deja darte un plazo que se cumple.",
+    hint:"Esto es lo que más atrasa un proyecto. Ser realista acá nos deja darte un plazo que se cumple.",
     preguntas:[
       {id:"logo", t:"¿Tenés el logo en buena calidad?", ayuda:"Ideal en .ai, .svg, .eps o .pdf. Un JPG bajado de WhatsApp no sirve.", tipo:"opcion", req:true,
        opciones:["Sí, tengo el archivo original","Solo tengo una imagen JPG/PNG","No tengo logo todavía","Quiero rediseñarlo"]},
@@ -284,10 +342,10 @@ const SECCIONES = [
     hint:"Marcá lo que necesites de verdad. Cada función suma tiempo y costo, así que separemos lo necesario de lo lindo.",
     preguntas:[
       {id:"funcs", t:"Funciones que necesito", tipo:"multi", req:true,
-       opciones:["Botón flotante de WhatsApp","Formulario que llegue a mi correo","Catálogo con precios","Catálogo sin precios (cotización a pedido)","Carrito y pago en línea","Pago con QR / Tigo Money","Reservas o agenda de citas","Blog o noticias","Mapa de ubicación","Galería de trabajos","Área privada para clientes","Descarga de fichas técnicas o PDF","Sitio en dos idiomas"]},
-      {id:"editar", t:"¿Querés poder editar la web vos mismo?", ayuda:"Cambiar precios, subir productos o publicar noticias sin llamarme.", tipo:"opcion", req:true,
-       opciones:["Sí, quiero editar todo yo","Solo algunas cosas (precios, fotos)","No, prefiero pedírtelo a vos"]},
-      {id:"paginas", t:"¿Qué páginas te imaginás?", ayuda:"Ej: Inicio, Nosotros, Servicios, Productos, Contacto. Si no sabés, lo propongo yo.", tipo:"largo"},
+       opciones:["Botón flotante de WhatsApp","Formulario que llegue a mi correo","Catálogo con precios","Catálogo sin precios (cotización a pedido)","Carrito y pago en línea","Pago con QR / Tigo Money","Reservas o agenda de citas","Agente de IA que responda por mí","Blog o noticias","Mapa de ubicación","Galería de trabajos","Área privada para clientes","Descarga de fichas técnicas o PDF","Sitio en dos idiomas"]},
+      {id:"editar", t:"¿Querés poder editar la web vos mismo?", ayuda:"Cambiar precios, subir productos o publicar noticias sin llamarnos.", tipo:"opcion", req:true,
+       opciones:["Sí, quiero editar todo yo","Solo algunas cosas (precios, fotos)","No, prefiero pedírselo a ustedes"]},
+      {id:"paginas", t:"¿Qué páginas te imaginás?", ayuda:"Ej: Inicio, Nosotros, Servicios, Productos, Contacto. Si no sabés, las proponemos nosotros.", tipo:"largo"},
       {id:"integraciones", t:"¿Se tiene que conectar con algún sistema que ya usás?", ayuda:"Facturación, inventario, CRM, punto de venta, un Excel de precios.", tipo:"largo"}
     ]
   },
@@ -295,10 +353,10 @@ const SECCIONES = [
     id:"estilo", titulo:"Cómo se tiene que ver",
     hint:"Referencias concretas valen más que adjetivos: «moderno y elegante» significa algo distinto para cada persona.",
     preguntas:[
-      {id:"gustan", t:"Pegá 2 o 3 webs que te gusten y decime qué te gusta de cada una", ayuda:"Pueden ser de otro rubro, incluso del extranjero.", tipo:"largo", req:true},
+      {id:"gustan", t:"Pegá 2 o 3 webs que te gusten y decinos qué te gusta de cada una", ayuda:"Pueden ser de otro rubro, incluso del extranjero.", tipo:"largo", req:true},
       {id:"odias", t:"¿Alguna web que NO te guste? ¿Por qué?", ayuda:"Saber qué evitar ahorra dos rondas de correcciones.", tipo:"largo"},
       {id:"colores", t:"¿Tenés colores o manual de marca definidos?", tipo:"opcion",
-       opciones:["Sí, tengo manual de marca","Tengo colores definidos pero sin manual","No, definilos vos"]},
+       opciones:["Sí, tengo manual de marca","Tengo colores definidos pero sin manual","No, defínanlos ustedes"]},
       {id:"tono", t:"¿Cómo le hablás a tu cliente?", tipo:"opcion",
        opciones:["Formal y corporativo","Cercano pero profesional","Informal y relajado","Técnico y directo"]}
     ]
@@ -309,11 +367,11 @@ const SECCIONES = [
     preguntas:[
       {id:"fecha", t:"¿Para cuándo la necesitás y por qué esa fecha?", ayuda:"Feria, lanzamiento, temporada alta, campaña. Si no hay fecha dura, decilo.", tipo:"texto", req:true},
       {id:"presupuesto", t:"¿Qué rango de inversión tenés en mente?", ayuda:"No es para cobrarte el máximo: es para armar el alcance que entra en tu presupuesto.", tipo:"opcion", req:true,
-       opciones:["Menos de $500","$500 – $1.500","$1.500 – $3.000","Más de $3.000","No tengo idea, orientame"]},
+       opciones:["Menos de $500","$500 – $1.500","$1.500 – $3.000","Más de $3.000","No tengo idea, oriéntenme"]},
       {id:"decide", t:"¿Quién aprueba el diseño y el presupuesto?", ayuda:"Si son varios socios, mejor saberlo desde el día uno.", tipo:"texto", req:true},
-      {id:"contacto", t:"¿Quién va a ser mi contacto único y por qué canal?", ayuda:"Nombre, celular y si prefiere WhatsApp, llamada o correo.", tipo:"texto", req:true},
+      {id:"contacto", t:"¿Quién va a ser nuestro contacto único y por qué canal?", ayuda:"Nombre, celular y si prefiere WhatsApp, llamada o correo.", tipo:"texto", req:true},
       {id:"despues", t:"Después de publicarla, ¿quién la mantiene?", ayuda:"Actualizaciones, respaldos, contenido nuevo, renovar dominio y hosting cada año.", tipo:"opcion",
-       opciones:["Quiero un plan mensual de mantenimiento","La manejo yo, capacitame","Lo vemos después"]}
+       opciones:["Quiero un plan mensual de mantenimiento","La manejo yo, capacítenme","Lo vemos después"]}
     ]
   }
 ];
@@ -355,7 +413,7 @@ SECCIONES.forEach((sec, i) => {
   s.appendChild(el("p", "sec-hint", esc(sec.hint)));
 
   if(sec.id === "actual"){
-    s.appendChild(el("div", "nota", "<strong>Importante:</strong> no me mandes contraseñas por WhatsApp. Cuando arranquemos te digo cómo pasármelas de forma segura, o me creás un usuario propio."));
+    s.appendChild(el("div", "nota", "<strong>Importante:</strong> no mandes contraseñas por WhatsApp. Cuando arranquemos te decimos cómo pasarlas de forma segura, o nos creás un usuario propio."));
   }
 
   sec.preguntas.forEach(p => {
@@ -400,7 +458,7 @@ const fin = el("section");
 fin.id = "sec-checklist";
 const fh = el("div", "sec-head");
 fh.appendChild(el("span", "sec-n", dosDig(SECCIONES.length + 1)));
-fh.appendChild(el("h2", null, "Lo que necesito para arrancar"));
+fh.appendChild(el("h2", null, "Lo que necesitamos para arrancar"));
 fin.appendChild(fh);
 fin.appendChild(el("p", "sec-hint", "No hace falta tenerlo todo hoy, pero el proyecto no avanza sin esto. Junten lo que puedan antes de la primera reunión."));
 const ul = el("ul", "checklist");
@@ -534,7 +592,7 @@ form.addEventListener("change", e => {
 function armarTexto(){
   const resp = leerRespuestas();
   const lineas = [];
-  lineas.push("BRIEF DE SITIO WEB");
+  lineas.push("BRIEF DE SITIO WEB — VECTORIA");
   lineas.push("Tipo de proyecto: " + (modo === "nuevo" ? "Web nueva" : modo === "update" ? "Actualización de web existente" : "Sin definir"));
   lineas.push("Fecha: " + new Date().toLocaleDateString("es-BO"));
   lineas.push("");
@@ -555,7 +613,7 @@ function armarTexto(){
 bGen.addEventListener("click", () => {
   ta.value = armarTexto();
   salida.style.display = "block";
-  salida.querySelector(".aviso-copia").textContent = "Copiá este texto y mandámelo por WhatsApp o correo.";
+  salida.querySelector(".aviso-copia").textContent = "Copiá este texto y mandánoslo por WhatsApp o correo.";
   salida.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
