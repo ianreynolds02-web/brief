@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief de sitio web</title>
+<meta name="description" content="Cuestionario previo al presupuesto: 15 minutos para entender tu negocio y armarte una propuesta precisa.">
+<meta name="theme-color" content="#1F6F6B">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<meta property="og:site_name" content="Brief de sitio web">
+<meta property="og:title" content="Brief de sitio web">
+<meta property="og:description" content="Cuestionario previo al presupuesto: 15 minutos para entender tu negocio y armarte una propuesta precisa.">
+<meta property="og:url" content="https://ianreynolds02-web.github.io/brief/">
+<meta property="og:image" content="https://ianreynolds02-web.github.io/brief/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+:root{
+  --ground:#F2F5F4; --surface:#FFFFFF; --surface-2:#E9EEEC;
+  --line:#D3DDDA; --line-soft:#E3EAE8;
+  --ink:#141D1B; --muted:#5A6B67;
+  --accent:#1F6F6B; --accent-soft:#DDEDEA; --on-accent:#FFFFFF;
+  --amber:#9C6707; --amber-soft:#F5EAD2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E1514; --surface:#141D1B; --surface-2:#1B2624;
+    --line:#2B3936; --line-soft:#222E2C;
+    --ink:#E7EEEC; --muted:#94A6A2;
+    --accent:#5FBDB0; --accent-soft:#16302D; --on-accent:#0E1514;
+    --amber:#DFB159; --amber-soft:#2A2317;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E1514; --surface:#141D1B; --surface-2:#1B2624;
+  --line:#2B3936; --line-soft:#222E2C;
+  --ink:#E7EEEC; --muted:#94A6A2;
+  --accent:#5FBDB0; --accent-soft:#16302D; --on-accent:#0E1514;
+  --amber:#DFB159; --amber-soft:#2A2317;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"Public Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px; margin:0 auto; padding:40px 24px 96px}
+
+.head{border-bottom:1px solid var(--line); padding-bottom:28px; margin-bottom:36px}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 14px;
+}
+h1{
+  font-family:"Fraunces",Georgia,serif; font-weight:600;
+  font-size:clamp(30px,5vw,46px); line-height:1.08; letter-spacing:-.015em;
+  margin:0 0 14px; text-wrap:balance;
+}
+.lede{max-width:62ch; color:var(--muted); margin:0; font-size:17px}
+
+.modo{margin:26px 0 0; display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.modo-label{
+  font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); margin-right:4px;
+}
+.pill{
+  font:inherit; font-size:14px; font-weight:500; cursor:pointer;
+  background:var(--surface); color:var(--ink);
+  border:1px solid var(--line); border-radius:999px; padding:8px 16px;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.pill:hover{border-color:var(--accent)}
+.pill[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+
+.cols{display:grid; grid-template-columns:216px 1fr; gap:56px; align-items:start}
+@media (max-width:900px){ .cols{grid-template-columns:1fr; gap:28px} }
+
+.rail{position:sticky; top:24px}
+@media (max-width:900px){ .rail{position:static} }
+.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+.rail a{
+  display:flex; gap:10px; align-items:baseline;
+  text-decoration:none; color:var(--muted); font-size:14px;
+  padding:6px 8px; border-radius:5px;
+}
+.rail a:hover{color:var(--ink); background:var(--surface-2)}
+.rail a .n{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--accent)}
+.rail .done a{color:var(--ink)}
+.rail .done a .n::after{content:" \2713"}
+.progreso{
+  margin-top:18px; padding-top:16px; border-top:1px solid var(--line);
+  font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.barra{height:4px; background:var(--surface-2); border-radius:99px; margin-top:8px; overflow:hidden}
+.barra i{display:block; height:100%; width:0%; background:var(--accent); transition:width .25s ease}
+
+section{padding:0 0 40px; margin:0 0 40px; border-bottom:1px solid var(--line-soft)}
+section:last-of-type{border-bottom:none; margin-bottom:0}
+.sec-head{display:flex; gap:14px; align-items:baseline; margin-bottom:6px}
+.sec-n{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--accent)}
+h2{
+  font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:25px;
+  letter-spacing:-.01em; margin:0; text-wrap:balance;
+}
+.sec-hint{color:var(--muted); font-size:15px; margin:0 0 24px 27px; max-width:58ch}
+.q{margin:0 0 22px 27px; max-width:64ch}
+.nota{
+  margin:0 0 24px 27px; max-width:60ch; background:var(--amber-soft);
+  border:1px solid var(--line); border-left:3px solid var(--amber);
+  border-radius:0 6px 6px 0; padding:12px 16px; font-size:14.5px;
+}
+.checklist{margin:0 0 0 27px; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; max-width:62ch}
+.acciones{display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 0 27px}
+#salida{display:none; margin:20px 0 0 27px; max-width:64ch}
+@media (max-width:600px){
+  .sec-hint,.q,.nota,.checklist,.acciones,#salida{margin-left:0}
+}
+
+.q label{display:block; font-weight:500; margin-bottom:4px}
+.q .ayuda{display:block; color:var(--muted); font-size:14px; margin-bottom:8px}
+.req{
+  color:var(--amber); font-family:"IBM Plex Mono",monospace; font-size:11px;
+  letter-spacing:.08em; margin-left:6px; text-transform:uppercase;
+}
+
+input[type="text"],textarea{
+  width:100%; font:inherit; font-size:15px; color:var(--ink);
+  background:var(--surface); border:1px solid var(--line); border-radius:6px;
+  padding:10px 12px; resize:vertical;
+}
+textarea{min-height:74px; line-height:1.5}
+input[type="text"]:focus-visible,textarea:focus-visible,.pill:focus-visible,button:focus-visible,a:focus-visible,.opt:focus-within{
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+input::placeholder,textarea::placeholder{color:var(--muted); opacity:.7}
+
+.opciones{display:flex; flex-wrap:wrap; gap:8px}
+.opt{
+  display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  border:1px solid var(--line); background:var(--surface); border-radius:6px;
+  padding:7px 12px; font-size:14px;
+}
+.opt:hover{border-color:var(--accent)}
+.opt input{accent-color:var(--accent); margin:0}
+.opt.marcada{background:var(--accent-soft); border-color:var(--accent)}
+
+.nota strong{font-weight:600}
+.checklist li{display:flex; gap:10px; align-items:flex-start; font-size:15px}
+.checklist .dot{
+  flex:0 0 auto; width:18px; height:18px; border-radius:4px; margin-top:3px;
+  border:1px solid var(--line); background:var(--surface-2);
+}
+
+button.accion{
+  font:inherit; font-size:14px; font-weight:500; cursor:pointer;
+  border-radius:6px; padding:10px 18px; border:1px solid var(--accent);
+  background:var(--accent); color:var(--on-accent);
+}
+button.accion.ghost{background:transparent; color:var(--accent); border-color:var(--line)}
+button.accion.ghost:hover{border-color:var(--accent)}
+#salida textarea{min-height:260px; font-family:"IBM Plex Mono",monospace; font-size:13px}
+.aviso-copia{font-size:13px; color:var(--muted); margin:8px 0 0; min-height:18px}
+
+footer{
+  margin-top:56px; padding-top:22px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;
+}
+@media print{
+  .rail,.acciones,.modo,#salida{display:none}
+  .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <p class="eyebrow">Brief de proyecto</p>
+    <h1>Antes de cotizar tu sitio, necesito entender tu negocio</h1>
+    <p class="lede">Contestá lo que sepas y dejá en blanco lo que no. No hay respuestas técnicas correctas: mientras más concreto seas, más preciso sale el presupuesto y menos vueltas damos después. Toma entre 15 y 20 minutos.</p>
+    <div class="modo">
+      <span class="modo-label">Mi caso es</span>
+      <button class="pill" id="btn-nuevo" aria-pressed="false" type="button">No tengo web todavía</button>
+      <button class="pill" id="btn-update" aria-pressed="false" type="button">Ya tengo web y quiero actualizarla</button>
+    </div>
+  </header>
+
+  <div class="cols">
+    <nav class="rail" aria-label="Secciones">
+      <ol id="indice"></ol>
+      <div class="progreso">
+        <span id="conteo">0 de 0 respondidas</span>
+        <div class="barra"><i id="barra"></i></div>
+      </div>
+    </nav>
+
+    <main id="form"></main>
+  </div>
+
+  <footer>
+    <span>Tus respuestas se guardan solas en este navegador.</span>
+    <span>Santa Cruz, Bolivia</span>
+  </footer>
+</div>
+
+<script>
+const SECCIONES = [
+  {
+    id:"negocio", titulo:"Tu negocio",
+    hint:"Lo básico, con tus palabras. Esto define el tono y el contenido de toda la web.",
+    preguntas:[
+      {id:"nombre", t:"¿Cómo se llama el negocio y a qué se dedica?", ayuda:"Nombre comercial y una frase de qué venden o qué hacen.", tipo:"texto", req:true},
+      {id:"anios", t:"¿Desde cuándo operan y dónde?", ayuda:"Año de inicio, ciudad, si tienen local físico o son solo online.", tipo:"texto"},
+      {id:"cliente", t:"¿Quién es tu cliente ideal?", ayuda:"Ej: empresas constructoras, mamás de 30 a 45, agricultores del norte integrado.", tipo:"largo", req:true},
+      {id:"diferencia", t:"¿Por qué te compran a vos y no al de al lado?", ayuda:"Precio, calidad, entrega, garantía, atención, exclusividad. Sé honesto.", tipo:"largo", req:true},
+      {id:"competencia", t:"Nombrá 2 o 3 competidores y sus webs", ayuda:"Aunque sea solo su Instagram. Me sirve para no parecerme a ellos.", tipo:"largo"}
+    ]
+  },
+  {
+    id:"objetivo", titulo:"Qué querés que pase",
+    hint:"Una web sin objetivo claro queda linda y no vende. Definamos el objetivo antes del diseño.",
+    preguntas:[
+      {id:"accion", t:"¿Qué querés que haga la persona que entra?", tipo:"multi", req:true,
+       opciones:["Escribirme por WhatsApp","Llamarme","Llenar un formulario","Comprar en línea","Reservar o agendar una cita","Pedir una cotización","Conocer la empresa y confiar","Postular a un empleo"]},
+      {id:"exito", t:"En 6 meses, ¿cómo sabrías que la web valió la pena?", ayuda:"Ej: 20 consultas por WhatsApp al mes, 5 cotizaciones grandes, dejar de explicar precios por teléfono.", tipo:"largo", req:true},
+      {id:"hoy", t:"¿Por dónde te llegan hoy los clientes y cuántos al mes?", ayuda:"Recomendados, Instagram, Facebook, feria, visita en frío. Un número aproximado basta.", tipo:"largo"},
+      {id:"objecion", t:"¿Qué te preguntan siempre antes de comprarte?", ayuda:"Las dudas repetidas son literalmente las secciones que va a tener la web.", tipo:"largo"}
+    ]
+  },
+  {
+    id:"actual", titulo:"Tu web actual", solo:"update",
+    hint:"Necesito ver qué hay hoy y qué se puede rescatar. Ojo con los accesos: sin ellos no se puede tocar nada.",
+    preguntas:[
+      {id:"url", t:"¿Cuál es la dirección de tu web?", tipo:"texto", req:true},
+      {id:"quien", t:"¿Quién la hizo y en qué está hecha?", ayuda:"WordPress, Wix, Shopify, un programador conocido. Si no sabés, poné «no sé» y yo lo reviso.", tipo:"texto"},
+      {id:"accesos", t:"¿Tenés los accesos? (dominio, hosting, panel de la web)", ayuda:"No escribas contraseñas acá: solo decime si los tenés o no.", tipo:"opcion", req:true,
+       opciones:["Tengo todos los accesos","Tengo algunos","No tengo ninguno","No sé qué son"]},
+      {id:"molesta", t:"¿Qué es lo que más te molesta de la web actual?", ayuda:"Se ve vieja, no sale en Google, no puedo editarla, es lenta, se ve mal en el celular, no llegan consultas.", tipo:"largo", req:true},
+      {id:"rescatar", t:"¿Qué SÍ funciona y hay que mantener?", ayuda:"Textos, fotos, alguna sección, el posicionamiento en Google, el correo corporativo.", tipo:"largo"},
+      {id:"metricas", t:"¿Tenés Google Analytics o alguna medición instalada?", tipo:"opcion",
+       opciones:["Sí, y tengo acceso","Creo que sí, pero no tengo acceso","No","No sé"]}
+    ]
+  },
+  {
+    id:"tecnico", titulo:"Dominio y correo", solo:"nuevo",
+    hint:"Son los cimientos. Si no los tenés, se compran, y conviene que queden a tu nombre.",
+    preguntas:[
+      {id:"dominio", t:"¿Ya tenés dominio comprado? (ej: tunegocio.com)", tipo:"opcion", req:true,
+       opciones:["Sí, y tengo el acceso","Sí, pero lo compró otra persona","No, hay que comprarlo","No sé qué es"]},
+      {id:"dominio-idea", t:"Si no lo tenés, ¿qué dirección te gustaría?", ayuda:"Escribí 2 o 3 opciones por si alguna está ocupada.", tipo:"texto"},
+      {id:"correo", t:"¿Usás correo con tu dominio o correo común?", ayuda:"Ej: ventas@tunegocio.com vs tunegocio@gmail.com.", tipo:"opcion",
+       opciones:["Ya tengo correo corporativo","Uso Gmail/Hotmail y quiero corporativo","Uso Gmail/Hotmail y así está bien"]},
+      {id:"redes", t:"¿Qué redes usás activamente?", tipo:"multi",
+       opciones:["Instagram","Facebook","TikTok","WhatsApp Business","LinkedIn","YouTube","Ninguna"]}
+    ]
+  },
+  {
+    id:"contenido", titulo:"Material que tenés a mano",
+    hint:"Esto es lo que más atrasa un proyecto. Ser realista acá me deja darte un plazo que se cumple.",
+    preguntas:[
+      {id:"logo", t:"¿Tenés el logo en buena calidad?", ayuda:"Ideal en .ai, .svg, .eps o .pdf. Un JPG bajado de WhatsApp no sirve.", tipo:"opcion", req:true,
+       opciones:["Sí, tengo el archivo original","Solo tengo una imagen JPG/PNG","No tengo logo todavía","Quiero rediseñarlo"]},
+      {id:"fotos", t:"¿Tenés fotos propias de tus productos, local o equipo?", ayuda:"Fotos reales siempre le ganan a las de banco de imágenes.", tipo:"opcion", req:true,
+       opciones:["Sí, tengo buenas fotos","Tengo pocas y regulares","No tengo, hay que producirlas","Prefiero usar imágenes de banco"]},
+      {id:"textos", t:"¿Quién escribe los textos?", ayuda:"Historia de la empresa, descripción de servicios, preguntas frecuentes.", tipo:"opcion", req:true,
+       opciones:["Yo los escribo","Los escribo pero quiero que los corrijan","Quiero que los escriban por mí","Ya están escritos en la web actual"]},
+      {id:"catalogo", t:"¿Cuántos productos o servicios van a mostrarse?", ayuda:"Un número aproximado. No es lo mismo 6 servicios que 400 productos.", tipo:"texto", req:true},
+      {id:"extras", t:"¿Tenés testimonios, certificados, premios o videos?", ayuda:"Todo lo que genere confianza sirve, sobre todo en rubros técnicos.", tipo:"largo"}
+    ]
+  },
+  {
+    id:"funciones", titulo:"Qué tiene que hacer la web",
+    hint:"Marcá lo que necesites de verdad. Cada función suma tiempo y costo, así que separemos lo necesario de lo lindo.",
+    preguntas:[
+      {id:"funcs", t:"Funciones que necesito", tipo:"multi", req:true,
+       opciones:["Botón flotante de WhatsApp","Formulario que llegue a mi correo","Catálogo con precios","Catálogo sin precios (cotización a pedido)","Carrito y pago en línea","Pago con QR / Tigo Money","Reservas o agenda de citas","Blog o noticias","Mapa de ubicación","Galería de trabajos","Área privada para clientes","Descarga de fichas técnicas o PDF","Sitio en dos idiomas"]},
+      {id:"editar", t:"¿Querés poder editar la web vos mismo?", ayuda:"Cambiar precios, subir productos o publicar noticias sin llamarme.", tipo:"opcion", req:true,
+       opciones:["Sí, quiero editar todo yo","Solo algunas cosas (precios, fotos)","No, prefiero pedírtelo a vos"]},
+      {id:"paginas", t:"¿Qué páginas te imaginás?", ayuda:"Ej: Inicio, Nosotros, Servicios, Productos, Contacto. Si no sabés, lo propongo yo.", tipo:"largo"},
+      {id:"integraciones", t:"¿Se tiene que conectar con algún sistema que ya usás?", ayuda:"Facturación, inventario, CRM, punto de venta, un Excel de precios.", tipo:"largo"}
+    ]
+  },
+  {
+    id:"estilo", titulo:"Cómo se tiene que ver",
+    hint:"Referencias concretas valen más que adjetivos: «moderno y elegante» significa algo distinto para cada persona.",
+    preguntas:[
+      {id:"gustan", t:"Pegá 2 o 3 webs que te gusten y decime qué te gusta de cada una", ayuda:"Pueden ser de otro rubro, incluso del extranjero.", tipo:"largo", req:true},
+      {id:"odias", t:"¿Alguna web que NO te guste? ¿Por qué?", ayuda:"Saber qué evitar ahorra dos rondas de correcciones.", tipo:"largo"},
+      {id:"colores", t:"¿Tenés colores o manual de marca definidos?", tipo:"opcion",
+       opciones:["Sí, tengo manual de marca","Tengo colores definidos pero sin manual","No, definilos vos"]},
+      {id:"tono", t:"¿Cómo le hablás a tu cliente?", tipo:"opcion",
+       opciones:["Formal y corporativo","Cercano pero profesional","Informal y relajado","Técnico y directo"]}
+    ]
+  },
+  {
+    id:"plazos", titulo:"Plazos, presupuesto y decisiones",
+    hint:"Sin esto no hay propuesta. Ser claro acá nos ahorra a los dos una negociación incómoda después.",
+    preguntas:[
+      {id:"fecha", t:"¿Para cuándo la necesitás y por qué esa fecha?", ayuda:"Feria, lanzamiento, temporada alta, campaña. Si no hay fecha dura, decilo.", tipo:"texto", req:true},
+      {id:"presupuesto", t:"¿Qué rango de inversión tenés en mente?", ayuda:"No es para cobrarte el máximo: es para armar el alcance que entra en tu presupuesto.", tipo:"opcion", req:true,
+       opciones:["Menos de $500","$500 – $1.500","$1.500 – $3.000","Más de $3.000","No tengo idea, orientame"]},
+      {id:"decide", t:"¿Quién aprueba el diseño y el presupuesto?", ayuda:"Si son varios socios, mejor saberlo desde el día uno.", tipo:"texto", req:true},
+      {id:"contacto", t:"¿Quién va a ser mi contacto único y por qué canal?", ayuda:"Nombre, celular y si prefiere WhatsApp, llamada o correo.", tipo:"texto", req:true},
+      {id:"despues", t:"Después de publicarla, ¿quién la mantiene?", ayuda:"Actualizaciones, respaldos, contenido nuevo, renovar dominio y hosting cada año.", tipo:"opcion",
+       opciones:["Quiero un plan mensual de mantenimiento","La manejo yo, capacitame","Lo vemos después"]}
+    ]
+  }
+];
+
+const CHECKLIST = [
+  "Logo en archivo original (.ai, .svg, .eps o .pdf)",
+  "Fotos en alta calidad de productos, local y equipo",
+  "Textos de servicios y de la historia de la empresa",
+  "Lista de productos o servicios con precios (si van a mostrarse)",
+  "Datos definitivos: dirección, celular, correo y horarios",
+  "Accesos al dominio y al hosting, o autorización para comprarlos",
+  "Usuarios de redes sociales y de Google Business",
+  "Nombre del contacto único que aprueba y responde"
+];
+
+const form = document.getElementById("form");
+const indice = document.getElementById("indice");
+const KEY = "brief-web-v1";
+let modo = null;
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const dosDig = n => String(n).padStart(2, "0");
+
+SECCIONES.forEach((sec, i) => {
+  const s = el("section");
+  s.id = "sec-" + sec.id;
+  s.dataset.solo = sec.solo || "";
+
+  const head = el("div", "sec-head");
+  head.appendChild(el("span", "sec-n", dosDig(i + 1)));
+  head.appendChild(el("h2", null, esc(sec.titulo)));
+  s.appendChild(head);
+  s.appendChild(el("p", "sec-hint", esc(sec.hint)));
+
+  if(sec.id === "actual"){
+    s.appendChild(el("div", "nota", "<strong>Importante:</strong> no me mandes contraseñas por WhatsApp. Cuando arranquemos te digo cómo pasármelas de forma segura, o me creás un usuario propio."));
+  }
+
+  sec.preguntas.forEach(p => {
+    const key = sec.id + "." + p.id;
+    const q = el("div", "q");
+    q.dataset.key = key;
+    q.appendChild(el("label", null, esc(p.t) + (p.req ? '<span class="req">necesario</span>' : "")));
+    if(p.ayuda) q.appendChild(el("span", "ayuda", esc(p.ayuda)));
+
+    if(p.tipo === "texto" || p.tipo === "largo"){
+      const c = p.tipo === "largo" ? el("textarea") : el("input");
+      if(p.tipo !== "largo") c.type = "text";
+      c.name = key;
+      c.placeholder = "Escribí acá…";
+      q.appendChild(c);
+    } else {
+      const cont = el("div", "opciones");
+      p.opciones.forEach(o => {
+        const lab = el("label", "opt");
+        const inp = el("input");
+        inp.type = p.tipo === "multi" ? "checkbox" : "radio";
+        inp.name = key;
+        inp.value = o;
+        lab.appendChild(inp);
+        lab.appendChild(el("span", null, esc(o)));
+        cont.appendChild(lab);
+      });
+      q.appendChild(cont);
+    }
+    s.appendChild(q);
+  });
+  form.appendChild(s);
+
+  const li = el("li");
+  li.id = "idx-" + sec.id;
+  li.dataset.solo = sec.solo || "";
+  li.innerHTML = '<a href="#sec-' + sec.id + '"><span class="n">' + dosDig(i + 1) + '</span><span>' + esc(sec.titulo) + '</span></a>';
+  indice.appendChild(li);
+});
+
+const fin = el("section");
+fin.id = "sec-checklist";
+const fh = el("div", "sec-head");
+fh.appendChild(el("span", "sec-n", dosDig(SECCIONES.length + 1)));
+fh.appendChild(el("h2", null, "Lo que necesito para arrancar"));
+fin.appendChild(fh);
+fin.appendChild(el("p", "sec-hint", "No hace falta tenerlo todo hoy, pero el proyecto no avanza sin esto. Junten lo que puedan antes de la primera reunión."));
+const ul = el("ul", "checklist");
+CHECKLIST.forEach(c => {
+  const li = el("li");
+  li.appendChild(el("span", "dot"));
+  li.appendChild(el("span", null, esc(c)));
+  ul.appendChild(li);
+});
+fin.appendChild(ul);
+
+const acc = el("div", "acciones");
+const bGen = el("button", "accion", "Generar mis respuestas");
+bGen.type = "button";
+const bCopy = el("button", "accion ghost", "Copiar todo");
+bCopy.type = "button";
+const bClear = el("button", "accion ghost", "Borrar todo");
+bClear.type = "button";
+acc.append(bGen, bCopy, bClear);
+fin.appendChild(acc);
+
+const salida = el("div");
+salida.id = "salida";
+const ta = el("textarea");
+ta.readOnly = true;
+salida.appendChild(ta);
+salida.appendChild(el("p", "aviso-copia", ""));
+fin.appendChild(salida);
+form.appendChild(fin);
+
+const idxFin = el("li");
+idxFin.innerHTML = '<a href="#sec-checklist"><span class="n">' + dosDig(SECCIONES.length + 1) + '</span><span>Para arrancar</span></a>';
+indice.appendChild(idxFin);
+
+const btnNuevo = document.getElementById("btn-nuevo");
+const btnUpdate = document.getElementById("btn-update");
+
+function aplicarModo(m){
+  modo = m;
+  btnNuevo.setAttribute("aria-pressed", String(m === "nuevo"));
+  btnUpdate.setAttribute("aria-pressed", String(m === "update"));
+  document.querySelectorAll("section[data-solo], #indice li[data-solo]").forEach(n => {
+    const solo = n.dataset.solo;
+    n.style.display = (!solo || !m || solo === m) ? "" : "none";
+  });
+  guardar();
+  actualizarProgreso();
+}
+btnNuevo.addEventListener("click", () => aplicarModo(modo === "nuevo" ? null : "nuevo"));
+btnUpdate.addEventListener("click", () => aplicarModo(modo === "update" ? null : "update"));
+
+function visible(sec){ return !sec.solo || sec.solo === modo; }
+
+function leerRespuestas(){
+  const resp = {};
+  SECCIONES.forEach(sec => {
+    if(!visible(sec)) return;
+    sec.preguntas.forEach(p => {
+      const key = sec.id + "." + p.id;
+      const q = document.querySelector('.q[data-key="' + key + '"]');
+      if(!q) return;
+      const libre = q.querySelector('input[type="text"], textarea');
+      if(libre){
+        if(libre.value.trim()) resp[key] = libre.value.trim();
+      } else {
+        const vals = [...q.querySelectorAll("input:checked")].map(i => i.value);
+        if(vals.length) resp[key] = vals.join(", ");
+      }
+    });
+  });
+  return resp;
+}
+
+function guardar(){
+  try{ localStorage.setItem(KEY, JSON.stringify({ modo: modo, resp: leerRespuestas() })); }catch(e){}
+}
+
+function cargar(){
+  let d = null;
+  try{ d = JSON.parse(localStorage.getItem(KEY) || "null"); }catch(e){}
+  if(!d) return;
+  if(d.modo) aplicarModo(d.modo);
+  Object.entries(d.resp || {}).forEach(([key, val]) => {
+    const q = document.querySelector('.q[data-key="' + key + '"]');
+    if(!q) return;
+    const libre = q.querySelector('input[type="text"], textarea');
+    if(libre){ libre.value = val; return; }
+    const marcados = String(val).split(", ");
+    q.querySelectorAll("input").forEach(i => { i.checked = marcados.includes(i.value); });
+  });
+  document.querySelectorAll(".opt input").forEach(pintarOpcion);
+}
+
+function pintarOpcion(inp){ inp.closest(".opt").classList.toggle("marcada", inp.checked); }
+
+function actualizarProgreso(){
+  let total = 0, hechas = 0;
+  SECCIONES.forEach(sec => {
+    const li = document.getElementById("idx-" + sec.id);
+    if(!visible(sec)){ if(li) li.classList.remove("done"); return; }
+    let secTotal = 0, secHechas = 0;
+    sec.preguntas.forEach(p => {
+      const q = document.querySelector('.q[data-key="' + sec.id + "." + p.id + '"]');
+      if(!q) return;
+      secTotal++;
+      const libre = q.querySelector('input[type="text"], textarea');
+      const ok = libre ? libre.value.trim().length > 0 : q.querySelectorAll("input:checked").length > 0;
+      if(ok) secHechas++;
+    });
+    total += secTotal; hechas += secHechas;
+    if(li) li.classList.toggle("done", secTotal > 0 && secHechas === secTotal);
+  });
+  document.getElementById("conteo").textContent = hechas + " de " + total + " respondidas";
+  document.getElementById("barra").style.width = (total ? (hechas / total) * 100 : 0) + "%";
+}
+
+form.addEventListener("input", e => {
+  if(e.target.closest(".opt")) pintarOpcion(e.target);
+  actualizarProgreso(); guardar();
+});
+form.addEventListener("change", e => {
+  const opt = e.target.closest(".opt");
+  if(opt){
+    if(e.target.type === "radio"){
+      e.target.closest(".q").querySelectorAll(".opt input").forEach(pintarOpcion);
+    } else pintarOpcion(e.target);
+  }
+  actualizarProgreso(); guardar();
+});
+
+function armarTexto(){
+  const resp = leerRespuestas();
+  const lineas = [];
+  lineas.push("BRIEF DE SITIO WEB");
+  lineas.push("Tipo de proyecto: " + (modo === "nuevo" ? "Web nueva" : modo === "update" ? "Actualización de web existente" : "Sin definir"));
+  lineas.push("Fecha: " + new Date().toLocaleDateString("es-BO"));
+  lineas.push("");
+  SECCIONES.forEach(sec => {
+    if(!visible(sec)) return;
+    const propias = sec.preguntas.filter(p => resp[sec.id + "." + p.id]);
+    if(!propias.length) return;
+    lineas.push("--- " + sec.titulo.toUpperCase() + " ---");
+    propias.forEach(p => {
+      lineas.push(p.t);
+      lineas.push("  " + resp[sec.id + "." + p.id]);
+      lineas.push("");
+    });
+  });
+  return lineas.join("\n");
+}
+
+bGen.addEventListener("click", () => {
+  ta.value = armarTexto();
+  salida.style.display = "block";
+  salida.querySelector(".aviso-copia").textContent = "Copiá este texto y mandámelo por WhatsApp o correo.";
+  salida.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+bCopy.addEventListener("click", async () => {
+  ta.value = armarTexto();
+  salida.style.display = "block";
+  const aviso = salida.querySelector(".aviso-copia");
+  try{
+    await navigator.clipboard.writeText(ta.value);
+    aviso.textContent = "Copiado. Pegalo en WhatsApp o en un correo.";
+  }catch(e){
+    ta.focus(); ta.select();
+    aviso.textContent = "El navegador no dejó copiar solo: el texto ya está seleccionado, usá Ctrl+C.";
+  }
+});
+
+bClear.addEventListener("click", () => {
+  document.querySelectorAll("#form input, #form textarea").forEach(i => {
+    if(i.type === "checkbox" || i.type === "radio") i.checked = false; else i.value = "";
+  });
+  document.querySelectorAll(".opt").forEach(o => o.classList.remove("marcada"));
+  salida.style.display = "none";
+  ta.value = "";
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  actualizarProgreso();
+});
+
+cargar();
+actualizarProgreso();
+</script>
+
+</body>
+</html>
